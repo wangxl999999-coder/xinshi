@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="page-title">写下你的心事</view>
+  
+  <view class="card">
+    <view class="category-section">
+      <view class="section-title">选择分类</view>
+      <view class="categories">
+        <view 
+          wx:for="{{categories}}" 
+          wx:key="value"
+          class="category-item {{category === item.value ? 'active' : ''}}"
+          bindtap="selectCategory"
+          data-value="{{item.value}}"
+        >
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="content-section">
+      <view class="section-title">心事内容</view>
+      <textarea 
+        class="content-textarea"
+        placeholder="在这里写下你的心事...（最多200字）"
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="{{maxLength}}"
+        show-confirm-bar="{{false}}"
+        auto-height
+      ></textarea>
+      <view class="char-count">
+        <text class="{{currentLength > maxLength * 0.8 ? 'warning' : ''}}">{{currentLength}}</text>
+        <text>/{{maxLength}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="submit-section">
+    <button 
+      class="btn-primary submit-btn {{isSubmitting ? 'disabled' : ''}}"
+      bindtap="submitSecret"
+      disabled="{{isSubmitting}}"
+    >
+      <text wx:if="{{isSubmitting}}">提交中...</text>
+      <text wx:else>投入树洞</text>
+    </button>
+  </view>
+  
+  <view class="hint-section">
+    <view class="hint-card">
+      <text class="hint-icon">💡</text>
+      <text class="hint-text">你的心事会被匿名保存，其他人可以随机看到</text>
+    </view>
+    <view class="hint-card" bindtap="goToTreeHole">
+      <text class="hint-icon">🔍</text>
+      <text class="hint-text">去看看别人的心事 →</text>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{showSuccess}}" class="success-modal">
+  <view class="success-content fade-in">
+    <text class="success-icon">✓</text>
+    <text class="success-text">已投入树洞</text>
+    <text class="success-desc">希望你的心事能被温柔以待</text>
+  </view>
+</view>

@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tree-hole/tree-hole",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#A8D8EA",
+    "navigationBarTitleText": "心事树洞",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#6C5B7B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "投树洞",
+        "iconPath": "images/tab/write.png",
+        "selectedIconPath": "images/tab/write-active.png"
+      },
+      {
+        "pagePath": "pages/tree-hole/tree-hole",
+        "text": "看树洞",
+        "iconPath": "images/tab/read.png",
+        "selectedIconPath": "images/tab/read-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "个人中心",
+        "iconPath": "images/tab/profile.png",
+        "selectedIconPath": "images/tab/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
