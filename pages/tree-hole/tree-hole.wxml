@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="page-title">树洞的秘密</view>
+
+  <view wx:if="{{isLoading}}" class="loading-section">
+    <view class="loading-card">
+      <view class="loading-icon">💫</view>
+      <text class="loading-text">正在寻找秘密...</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{showEmpty}}" class="empty-section">
+    <view class="empty-card">
+      <view class="empty-icon">🌙</view>
+      <text class="empty-text">树洞暂时没有秘密了</text>
+      <text class="empty-desc">去投树洞分享你的心事吧</text>
+      <button class="btn-secondary go-btn" bindtap="goToWrite">去投树洞</button>
+    </view>
+  </view>
+
+  <view wx:else class="secret-section">
+    <view class="secret-card fade-in">
+      <view class="secret-header">
+        <view class="category-tag {{getCategoryClass(currentSecret.category)}}">
+          {{currentSecret.category}}
+        </view>
+        <view class="secret-date">{{formatDate(currentSecret.createTime)}}</view>
+      </view>
+
+      <view class="secret-content">
+        <text class="quote-icon">"</text>
+        <text class="secret-text">{{currentSecret.content}}</text>
+        <text class="quote-icon quote-end">"</text>
+      </view>
+
+      <view class="secret-actions">
+        <view class="action-item favorite-btn" bindtap="toggleFavorite">
+          <text class="action-icon {{isFavorited ? 'active' : ''}}">{{isFavorited ? '❤️' : '🤍'}}</text>
+          <text class="action-text">{{isFavorited ? '已收藏' : '收藏'}}</text>
+        </view>
+        <view class="action-item next-btn" bindtap="nextSecret">
+          <text class="action-icon">🔄</text>
+          <text class="action-text">下一个</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="hint-card">
+      <text class="hint-icon">💡</text>
+      <text class="hint-text">点击收藏可以在个人中心查看</text>
+    </view>
+  </view>
+</view>

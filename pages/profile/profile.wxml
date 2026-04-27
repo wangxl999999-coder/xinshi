@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="profile-section">
+    <view wx:if="{{isLoggedIn}}" class="user-info-card">
+      <view class="avatar-container">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      </view>
+      <view class="user-details">
+        <text class="nickname">{{userInfo.nickName}}</text>
+        <text class="user-desc">欢迎回来，树洞的朋友</text>
+      </view>
+      <view class="logout-btn" bindtap="handleLogout">
+        <text>退出</text>
+      </view>
+    </view>
+
+    <view wx:else class="login-card">
+      <view class="login-avatar">👤</view>
+      <text class="login-title">未登录</text>
+      <text class="login-desc">登录后可以收藏喜欢的心事</text>
+      <button class="btn-primary login-btn" bindtap="handleLogin">
+        微信快捷登录
+      </button>
+    </view>
+  </view>
+
+  <view class="favorites-section">
+    <view class="section-header" bindtap="goToFavorites">
+      <text class="section-title">我的收藏</text>
+      <view class="section-badge">
+        <text>{{favorites.length}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!showFavorites}}" class="empty-favorites">
+      <view class="empty-icon">📭</view>
+      <text class="empty-text">还没有收藏任何心事</text>
+      <text class="empty-desc" wx:if="{{isLoggedIn}}">去看树洞发现更多温暖</text>
+      <text class="empty-desc" wx:else>登录后可以收藏喜欢的心事</text>
+    </view>
+
+    <view wx:else class="favorites-list">
+      <view 
+        wx:for="{{favorites}}" 
+        wx:key="id" 
+        class="favorite-item fade-in"
+      >
+        <view class="favorite-header">
+          <view class="category-tag {{getCategoryClass(item.category)}}">
+            {{item.category}}
+          </view>
+          <view class="remove-btn" bindtap="removeFavorite" data-id="{{item.id}}">
+            <text>取消收藏</text>
+          </view>
+        </view>
+        <view class="favorite-content">
+          <text class="content-text">{{item.content}}</text>
+        </view>
+        <view class="favorite-footer">
+          <text class="create-time">{{item.createTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="about-section">
+    <view class="about-card">
+      <view class="about-header">
+        <text class="about-icon">🏠</text>
+        <text class="about-title">关于心事树洞</text>
+      </view>
+      <view class="about-content">
+        <text class="about-text">心事树洞是一个温暖的地方，在这里你可以：</text>
+        <view class="feature-list">
+          <view class="feature-item">
+            <text class="feature-icon">✍️</text>
+            <text class="feature-text">匿名分享你的心事</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon">👀</text>
+            <text class="feature-text">随机查看别人的秘密</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon">❤️</text>
+            <text class="feature-text">收藏触动你的话语</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text class="footer-text">愿你的心事被温柔以待</text>
+    <text class="footer-version">Version 1.0.0</text>
+  </view>
+</view>
